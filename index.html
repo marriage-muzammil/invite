@@ -257,7 +257,7 @@
     }
 
     .event-time {
-      font-style: italic;
+      font-style: bold;
       font-size: clamp(0.85rem, 1.5vw, 1.05rem);
       color: #7A5C0A;
     }
@@ -628,14 +628,14 @@
       <div class="event-title">Groom Reception</div>
       <div class="event-date-num">7</div>
       <div class="event-date-txt">June 2026 &nbsp;·&nbsp; Sunday</div>
-      <div class="event-time">After Asar</div>
+      <div class="event-time">12:00 PM</div>
       <div class="event-venue">MM House<br>Veliyambra, Mattannur</div>
     </div>
 
     <div class="event-sep"></div>
 
     <div class="event-block">
-      <div class="event-title">Reception</div>
+      <div class="event-title">Bride Reception</div>
       <div class="event-date-num">8</div>
       <div class="event-date-txt">June 2026 &nbsp;·&nbsp; Monday</div>
       <div class="event-time">11:00 AM</div>
@@ -708,8 +708,8 @@
 
 <script>
   // ── countdown ──
-//   const target = new Date('2026-05-19T16:00:00');
-    const target = new Date('2026-06-06T23:59:59');
+//   const target = new Date('2026-05-21T22:00:00');
+    const target = new Date('2026-06-06T16:00:00+05:30');
   let finished = false;
 
   function pad(n) { return String(n).padStart(2, '0'); }
@@ -725,19 +725,19 @@
     }, 130);
   }
 
-  function showCongrats() {
-    document.querySelector('.card').style.display = 'none';
-    const c = document.getElementById('congrats');
-    c.style.display = 'flex';
-    setTimeout(() => { c.classList.add('visible'); }, 50);
-  }
+//   function showCongrats() {
+//     document.querySelector('.card').style.display = 'none';
+//     const c = document.getElementById('congrats');
+//     c.style.display = 'flex';
+//     setTimeout(() => { c.classList.add('visible'); }, 50);
+//   }
 
   function tick() {
     if (finished) return;
     const diff = target - new Date();
     if (diff <= 0) {
       finished = true;
-      showCongrats();
+      document.getElementById('countdown-wrap').style.display = 'none';
       return;
     }
     flip(document.getElementById('d'), pad(Math.floor(diff / 86400000)));
